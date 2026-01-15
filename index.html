@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOMO — Connecting Luxury with Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-burgundy: #8B0000;
+      --color-burgundy-dark: #5C0000;
+      --color-burgundy-light: #A52A2A;
+      --color-black: #0A0A0A;
+      --color-white: #F5F3F0;
+      --color-cream: #FAF8F5;
+      --color-gold: #D4AF37;
+      --color-gray: #888888;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--color-black);
+      color: var(--color-white);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--color-white);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--color-white);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-burgundy), var(--color-gold));
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      mix-blend-mode: difference;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--color-white);
+    }
+
+    .nav-hindi {
+      font-size: 14px;
+      opacity: 0.5;
+      margin-left: 10px;
+    }
+
+    .nav-scroll-indicator {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 50%, #2D0A0A 100%);
+      flex-direction: column;
+      padding: 60px;
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .hero-overline {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 40px;
+      transform: translateY(30px);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(100px, 20vw, 280px);
+      letter-spacing: -5px;
+      line-height: 0.85;
+      transform: translateY(50px);
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.5s forwards;
+    }
+
+    .hero-hindi {
+      font-size: clamp(30px, 5vw, 60px);
+      opacity: 0.15;
+      margin-top: 10px;
+      transform: translateY(30px);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-style: italic;
+      font-weight: 300;
+      margin-top: 40px;
+      opacity: 0.8;
+      transform: translateY(30px);
+      opacity: 0;
+      animation: fadeUp 1s ease 1s forwards;
+    }
+
+    .hero-description {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      max-width: 500px;
+      margin: 40px auto 0;
+      line-height: 1.8;
+      opacity: 0.6;
+      transform: translateY(30px);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      animation: fadeUp 1s ease 1.5s forwards, bounce 2s ease infinite 2s;
+      opacity: 0;
+    }
+
+    .scroll-indicator span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--color-white), transparent);
+    }
+
+    /* Geometric decorations */
+    .geo-line {
+      position: absolute;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero .geo-line-1 {
+      width: 1px;
+      height: 100%;
+      right: 25%;
+      top: 0;
+    }
+
+    .hero .geo-line-2 {
+      width: 1px;
+      height: 60%;
+      right: 35%;
+      bottom: 0;
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* Team Section */
+    .team {
+      background: var(--color-black);
+      padding: 120px 60px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--color-burgundy);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8vw, 100px);
+      letter-spacing: 2px;
+      margin-bottom: 60px;
+      max-width: 900px;
+      line-height: 1;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .team-card {
+      background: #111;
+      padding: 40px 30px;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(60px);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease, background 0.3s ease;
+    }
+
+    .team-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .team-card:hover {
+      background: #1a1a1a;
+    }
+
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--color-burgundy);
+      transition: height 0.5s ease;
+    }
+
+    .team-card:hover::before {
+      height: 100%;
+    }
+
+    .team-number {
+      font-family: var(--font-display);
+      font-size: 60px;
+      color: var(--color-burgundy);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .team-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-burgundy);
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .team-bio {
+      font-size: 13px;
+      line-height: 1.7;
+      opacity: 0.7;
+    }
+
+    /* Vision Section */
+    .vision {
+      background: linear-gradient(180deg, var(--color-burgundy-dark) 0%, #3D0A0A 100%);
+      padding: 120px 60px;
+      flex-direction: column;
+    }
+
+    .vision-content {
+      max-width: 1000px;
+      text-align: center;
+    }
+
+    .vision-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 60px;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 1s ease;
+    }
+
+    .vision-quote.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .vision-divider {
+      width: 100px;
+      height: 1px;
+      background: rgba(255,255,255,0.3);
+      margin: 0 auto 40px;
+    }
+
+    .mission-text {
+      font-size: 16px;
+      line-height: 1.8;
+      opacity: 0.8;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Problem Section */
+    .problem {
+      background: var(--color-cream);
+      color: var(--color-black);
+      padding: 120px 60px;
+      flex-direction: column;
+    }
+
+    .problem .section-label {
+      color: var(--color-burgundy);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 60px;
+    }
+
+    .problem-card {
+      background: var(--color-white);
+      padding: 50px 40px;
+      position: relative;
+      border-left: 4px solid var(--color-burgundy);
+      transform: translateY(60px);
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .problem-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .problem-number {
+      font-family: var(--font-display);
+      font-size: 80px;
+      color: var(--color-burgundy);
+      opacity: 0.2;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .problem-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      color: var(--color-black);
+    }
+
+    .problem-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    /* Market Section */
+    .market {
+      background: var(--color-black);
+      padding: 120px 60px;
+      flex-direction: column;
+    }
+
+    .market-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      width: 100%;
+      max-width: 1400px;
+      margin-top: 60px;
+    }
+
+    .market-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .metric {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 30px;
+      transform: translateX(-40px);
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .metric.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 10px;
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 72px;
+      line-height: 1;
+    }
+
+    .metric-value.highlight {
+      color: var(--color-burgundy);
+    }
+
+    .metric-value.gold {
+      color: var(--color-gold);
+    }
+
+    .metric-desc {
+      font-size: 14px;
+      opacity: 0.6;
+      margin-top: 10px;
+    }
+
+    .market-comparison {
+      background: #111;
+      padding: 40px;
+    }
+
+    .comparison-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--color-burgundy);
+      margin-bottom: 40px;
+    }
+
+    .comparison-bar {
+      margin-bottom: 30px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .bar-country {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .bar-value {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 30px;
+      background: #222;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bar-fill.china {
+      background: #444;
+    }
+
+    .bar-fill.uk {
+      background: #333;
+    }
+
+    .bar-fill.india {
+      background: var(--color-burgundy);
+    }
+
+    .bar-growth {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bar-growth.highlight {
+      color: var(--color-burgundy);
+    }
+
+    /* Competitive Section */
+    .competitive {
+      background: var(--color-burgundy);
+      padding: 120px 60px;
+    }
+
+    .competitive-content {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .competitive-header {
+      margin-bottom: 80px;
+    }
+
+    .competitive-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      margin-bottom: 30px;
+    }
+
+    .competitive-issues {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .issue-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 10px 20px;
+      border: 1px solid rgba(255,255,255,0.3);
+      opacity: 0.7;
+    }
+
+    .why-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .why-card {
+      background: rgba(0,0,0,0.3);
+      padding: 40px;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .why-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .why-arrow {
+      font-size: 36px;
+      opacity: 0.3;
+      margin-bottom: 20px;
+    }
+
+    .why-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .why-text {
+      font-size: 14px;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Differentiators Section */
+    .differentiators {
+      background: var(--color-cream);
+      color: var(--color-black);
+      padding: 120px 60px;
+      flex-direction: column;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 60px;
+    }
+
+    .diff-card {
+      background: var(--color-black);
+      color: var(--color-white);
+      padding: 50px 40px;
+      transform: scale(0.9);
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .diff-card.visible {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .diff-number {
+      font-family: var(--font-display);
+      font-size: 80px;
+      color: var(--color-burgundy);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .diff-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .diff-text {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: 0.7;
+    }
+
+    /* Traction Section */
+    .traction {
+      background: var(--color-black);
+      padding: 120px 60px;
+      flex-direction: column;
+    }
+
+    .traction-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+      max-width: 1400px;
+      margin-bottom: 60px;
+    }
+
+    .traction-period {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 2px;
+      opacity: 0.5;
+    }
+
+    .traction-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .traction-card {
+      background: #111;
+      padding: 35px;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+
+    .traction-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .traction-card.highlight {
+      background: var(--color-burgundy);
+    }
+
+    .traction-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 10px;
+    }
+
+    .traction-value {
+      font-family: var(--font-display);
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .traction-value.red {
+      color: var(--color-burgundy);
+    }
+
+    .traction-desc {
+      font-size: 13px;
+      opacity: 0.6;
+      margin-top: 8px;
+    }
+
+    /* Network Section */
+    .network {
+      background: linear-gradient(135deg, #0A0A0A 0%, #1a1a1a 100%);
+      padding: 120px 60px;
+      flex-direction: column;
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px;
+      width: 100%;
+      max-width: 1400px;
+      margin-top: 60px;
+    }
+
+    .network-column {
+      background: #111;
+      padding: 30px 25px;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .network-column.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .network-column.highlight {
+      background: var(--color-burgundy);
+    }
+
+    .network-category {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--color-burgundy);
+      margin-bottom: 20px;
+    }
+
+    .network-column.highlight .network-category {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .network-item {
+      font-size: 13px;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .network-footer {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .network-footer h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .network-footer p {
+      font-size: 14px;
+      opacity: 0.5;
+    }
+
+    /* Investment Section */
+    .investment {
+      background: var(--color-black);
+      padding: 120px 60px;
+      flex-direction: column;
+    }
+
+    .investment-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 60px;
+    }
+
+    .investment-ask {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .investment-amount {
+      background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
+      padding: 80px 60px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .amount-value {
+      font-family: var(--font-display);
+      font-size: 100px;
+      line-height: 1;
+    }
+
+    .amount-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 3px;
+      opacity: 0.7;
+      margin-top: 15px;
+    }
+
+    .investment-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      opacity: 0.7;
+    }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .forecast-card {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 25px;
+    }
+
+    .forecast-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: 0.5;
+      margin-bottom: 8px;
+    }
+
+    .forecast-value {
+      font-family: var(--font-display);
+      font-size: 36px;
+    }
+
+    .forecast-value.green {
+      color: var(--color-gold);
+    }
+
+    /* Contact Section */
+    .contact {
+      background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 50%, #2D0A0A 100%);
+      padding: 120px 60px;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .contact-logo {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 15vw, 180px);
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .contact-hindi {
+      font-size: 36px;
+      opacity: 0.2;
+      margin-bottom: 40px;
+    }
+
+    .contact-tagline {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 300;
+      opacity: 0.8;
+      margin-bottom: 80px;
+    }
+
+    .contact-email {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 3px;
+      opacity: 0.5;
+      margin-bottom: 15px;
+    }
+
+    .contact-address {
+      font-size: 24px;
+    }
+
+    .contact-footer {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: 0.4;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(10px);
+      }
+    }
+
+    /* Parallax text */
+    .parallax-text {
+      font-family: var(--font-display);
+      font-size: 200px;
+      position: absolute;
+      white-space: nowrap;
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .problem-grid, .diff-grid, .why-cards {
+        grid-template-columns: 1fr;
+      }
+      .market-content, .investment-content {
+        grid-template-columns: 1fr;
+      }
+      .network-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .traction-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 20px 30px;
+      }
+      section {
+        padding: 80px 30px;
+      }
+      .team-grid, .network-grid {
+        grid-template-columns: 1fr;
+      }
+      .traction-grid {
+        grid-template-columns: 1fr;
+      }
+      .forecast-grid {
+        grid-template-columns: 1fr;
+      }
+      .cursor, .cursor-dot {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-dot"></div>
+  
+  <!-- Progress Bar -->
+  <div class="progress-bar"></div>
+  
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">JOMO <span class="nav-hindi">जोमो</span></div>
+    <div class="nav-scroll-indicator">Scroll to Explore</div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="geo-line geo-line-1"></div>
+    <div class="geo-line geo-line-2"></div>
+    <div class="hero-content">
+      <p class="hero-overline">JOMO Trading Private Limited</p>
+      <h1 class="hero-title">JOMO</h1>
+      <p class="hero-hindi">जोमो</p>
+      <p class="hero-tagline">Connecting Luxury with Culture</p>
+      <p class="hero-description">The pre-loved luxury brand that curates the finest, culture-defining items and celebrates their rich heritage stories.</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Discover</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team">
+    <p class="section-label">The Team</p>
+    <h2 class="section-title">A powerhouse team of domain experts</h2>
+    <div class="team-grid">
+      <div class="team-card" data-delay="0">
+        <div class="team-number">01</div>
+        <h3 class="team-name">Karan Makol</h3>
+        <p class="team-role">[CEO]</p>
+        <p class="team-bio">Karan brings over 15 years of experience bridging product and culture for global giants like H&M, LVMH, Kering, and the G20 Summit. As a talent studio founder and partner to Condé Nast India, he has managed South Asian super-talent and delivered iconic campaigns.</p>
+      </div>
+      <div class="team-card" data-delay="100">
+        <div class="team-number">02</div>
+        <h3 class="team-name">Billy Meneer</h3>
+        <p class="team-role">[COO]</p>
+        <p class="team-bio">Billy is a luxury market expert with an exclusive supplier network spanning Japan and Hong Kong. Specializing in the pre-loved handbag sector, he commands unrivalled knowledge of asset pricing, provenance, and global trends.</p>
+      </div>
+      <div class="team-card" data-delay="200">
+        <div class="team-number">03</div>
+        <h3 class="team-name">Robb Maddock</h3>
+        <p class="team-role">[CMO]</p>
+        <p class="team-bio">Robb is a multidisciplinary creative leader with 15+ years of experience. Formerly a Senior Producer at Hypebeast, he has crafted visual identities for the world's leading lifestyle brands.</p>
+      </div>
+      <div class="team-card" data-delay="300">
+        <div class="team-number">04</div>
+        <h3 class="team-name">Rohit Makol</h3>
+        <p class="team-role">[FRACTIONAL CSO]</p>
+        <p class="team-bio">Rohit is an exited founder and product leader. He founded HeyHub (acquired by Volaris Group), led AI implementation at JPMorgan, Goldman Sachs, and HSBC, and founded Bioleap. He handles strategy and commercial execution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision Section -->
+  <section class="vision">
+    <div class="vision-content">
+      <p class="section-label">Vision</p>
+      <p class="vision-quote">To redefine luxury in India by making the world's most coveted handbags effortlessly accessible, empowering a new generation to embrace joy through ownership of the extraordinary.</p>
+      <div class="vision-divider"></div>
+      <p class="section-label">Mission</p>
+      <p class="mission-text">JOMO is dedicated to reshaping the pre-loved luxury landscape by offering high-quality, curated handbags that honour the heritage and craftsmanship of iconic brands. Through innovative storytelling, we deliver a luxury experience without compromise.</p>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section class="problem">
+    <p class="section-label">The Problem</p>
+    <h2 class="section-title" style="color: var(--color-black);">Three barriers blocking Indian consumers from luxury</h2>
+    <div class="problem-grid">
+      <div class="problem-card" data-delay="0">
+        <div class="problem-number">01</div>
+        <h3 class="problem-title">LIMITED ACCESS</h3>
+        <p class="problem-text">Luxury handbags are produced in limited quantities. The most coveted pieces are claimed by Western and Chinese markets, leaving India underserved despite growing appetite for exclusivity.</p>
+      </div>
+      <div class="problem-card" data-delay="150">
+        <div class="problem-number">02</div>
+        <h3 class="problem-title">TRUST ISSUES</h3>
+        <p class="problem-text">Accessing authentic luxury means navigating counterfeits or prices inflated by up to 200%. Limited local access forces reliance on unreliable resellers and grey markets.</p>
+      </div>
+      <div class="problem-card" data-delay="300">
+        <div class="problem-number">03</div>
+        <h3 class="problem-title">POOR EXPERIENCE</h3>
+        <p class="problem-text">Little structure around quality assurance, returns, or premium service. High-value purchases leave buyers without confidence. The current landscape fails to instill trust.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Section -->
+  <section class="market">
+    <p class="section-label">Market Opportunity</p>
+    <h2 class="section-title">A $90B market with India poised for explosive growth</h2>
+    <div class="market-content">
+      <div class="market-metrics">
+        <div class="metric" data-delay="0">
+          <p class="metric-label">Total Addressable Market</p>
+          <p class="metric-value">$90B</p>
+          <p class="metric-desc">Global luxury handbags by 2028 (~6% CAGR)</p>
+        </div>
+        <div class="metric" data-delay="200">
+          <p class="metric-label">Serviceable Available Market</p>
+          <p class="metric-value highlight">$350M</p>
+          <p class="metric-desc">India's pre-loved luxury handbag market by 2028 (~10% CAGR)</p>
+        </div>
+        <div class="metric" data-delay="400">
+          <p class="metric-label">Serviceable Obtainable Market</p>
+          <p class="metric-value gold">$35M</p>
+          <p class="metric-desc">3-year target: 20% market share of SAM</p>
+        </div>
+      </div>
+      <div class="market-comparison">
+        <p class="comparison-title">MARKET SIZE & GROWTH COMPARISON</p>
+        <div class="comparison-bar">
+          <div class="bar-label">
+            <span class="bar-country">China</span>
+            <span class="bar-value">$13B</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill china" data-width="100"></div>
+            <span class="bar-growth">12%</span>
+          </div>
+        </div>
+        <div class="comparison-bar">
+          <div class="bar-label">
+            <span class="bar-country">UK</span>
+            <span class="bar-value">$3B</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill uk" data-width="23"></div>
+            <span class="bar-growth">8%</span>
+          </div>
+        </div>
+        <div class="comparison-bar">
+          <div class="bar-label">
+            <span class="bar-country">India</span>
+            <span class="bar-value">$1.8B</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill india" data-width="14"></div>
+            <span class="bar-growth highlight">10%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitive Section -->
+  <section class="competitive">
+    <div class="competitive-content">
+      <div class="competitive-header">
+        <p class="section-label" style="color: rgba(255,255,255,0.6);">Competitive Landscape</p>
+        <h2 class="competitive-title">No Clear Market Leader</h2>
+        <div class="competitive-issues">
+          <span class="issue-tag">Limited / circular stock</span>
+          <span class="issue-tag">High resale prices</span>
+          <span class="issue-tag">Stock not refreshed</span>
+          <span class="issue-tag">Inconsistent quality</span>
+          <span class="issue-tag">Outdated UI</span>
+        </div>
+      </div>
+      <p class="section-label" style="color: rgba(255,255,255,0.6);">Why a 20% Share is Achievable Quickly</p>
+      <div class="why-cards">
+        <div class="why-card" data-delay="0">
+          <div class="why-arrow">→</div>
+          <h3 class="why-title">The bar is low</h3>
+          <p class="why-text">Competition lacks consistency, cohesion, and brand equity.</p>
+        </div>
+        <div class="why-card" data-delay="150">
+          <div class="why-arrow">→</div>
+          <h3 class="why-title">Demand is high</h3>
+          <p class="why-text">Growing affluence and appetite for luxury in India.</p>
+        </div>
+        <div class="why-card" data-delay="300">
+          <div class="why-arrow">→</div>
+          <h3 class="why-title">JOMO solves real pain points</h3>
+          <p class="why-text">Delivers what the market actually wants: trust, quality, experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Differentiators Section -->
+  <section class="differentiators">
+    <p class="section-label">Competitive Advantage</p>
+    <h2 class="section-title" style="color: var(--color-black);">What Makes JOMO Stand Out</h2>
+    <div class="diff-grid">
+      <div class="diff-card" data-delay="0">
+        <div class="diff-number">01</div>
+        <h3 class="diff-title">EXCLUSIVE SUPPLY NETWORK</h3>
+        <p class="diff-text">50+ global suppliers ensure a steady stream of rare, in-demand handbags. Proprietary network broker navigates complex customs and processes in India.</p>
+      </div>
+      <div class="diff-card" data-delay="150">
+        <div class="diff-number">02</div>
+        <h3 class="diff-title">CULTURAL STORYTELLING</h3>
+        <p class="diff-text">JOMO curates collections with brand heritage, storytelling, and editorial campaigns. Each piece comes with its history and cultural significance.</p>
+      </div>
+      <div class="diff-card" data-delay="300">
+        <div class="diff-number">03</div>
+        <h3 class="diff-title">LUXURY EXPERIENCE</h3>
+        <p class="diff-text">A mature, world-class web experience with exclusivity and personalised service. Every touchpoint designed to build trust and delight.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traction Section -->
+  <section class="traction">
+    <div class="traction-header">
+      <div>
+        <p class="section-label">Traction</p>
+        <h2 class="section-title">12 Month Snapshot</h2>
+      </div>
+      <p class="traction-period">PERIOD: 2025 — 2026</p>
+    </div>
+    <div class="traction-grid">
+      <div class="traction-card" data-delay="0">
+        <p class="traction-label">Revenue</p>
+        <p class="traction-value">£0.5M</p>
+        <p class="traction-desc">Achieved milestone</p>
+      </div>
+      <div class="traction-card" data-delay="50">
+        <p class="traction-label">Conversions</p>
+        <p class="traction-value">65-70</p>
+        <p class="traction-desc">Luxury handbags sold</p>
+      </div>
+      <div class="traction-card highlight" data-delay="100">
+        <p class="traction-label">Sell-Through Rate</p>
+        <p class="traction-value">100%</p>
+        <p class="traction-desc">Zero dead stock</p>
+      </div>
+      <div class="traction-card" data-delay="150">
+        <p class="traction-label">Operating Profit</p>
+        <p class="traction-value">£100K+</p>
+      </div>
+      <div class="traction-card" data-delay="200">
+        <p class="traction-label">Avg Sale Value</p>
+        <p class="traction-value">£6,000</p>
+        <p class="traction-desc">Per bag</p>
+      </div>
+      <div class="traction-card" data-delay="250">
+        <p class="traction-label">Supplier Network</p>
+        <p class="traction-value">25+</p>
+        <p class="traction-desc">Vetted suppliers</p>
+      </div>
+      <div class="traction-card" data-delay="300">
+        <p class="traction-label">Avg Margin</p>
+        <p class="traction-value traction-value red">30-35%</p>
+      </div>
+      <div class="traction-card" data-delay="350">
+        <p class="traction-label">Avg Mark-Up</p>
+        <p class="traction-value">1.8x — 2.2x</p>
+      </div>
+      <div class="traction-card" data-delay="400">
+        <p class="traction-label">Revenue Profile</p>
+        <p class="traction-value" style="font-size: 28px;">Majority repeat buyers</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Section -->
+  <section class="network">
+    <p class="section-label">Growth Engine</p>
+    <h2 class="section-title">Leveraging an Established Network to Scale Fast</h2>
+    <div class="network-grid">
+      <div class="network-column" data-delay="0">
+        <p class="network-category">PUBLISHING</p>
+        <p class="network-item">Vogue</p>
+        <p class="network-item">Harper's Bazaar</p>
+        <p class="network-item">Elle</p>
+        <p class="network-item">Business of Fashion</p>
+        <p class="network-item">Condé Nast Traveler</p>
+      </div>
+      <div class="network-column" data-delay="100">
+        <p class="network-category">PARTNERSHIPS</p>
+        <p class="network-item">Reliance Industries</p>
+        <p class="network-item">Condé Nast</p>
+        <p class="network-item">Galeries Lafayette</p>
+        <p class="network-item">eBay</p>
+      </div>
+      <div class="network-column" data-delay="200">
+        <p class="network-category">PR AFFILIATES</p>
+        <p class="network-item">Yahoo Finance</p>
+        <p class="network-item">WWD</p>
+        <p class="network-item">Glossy</p>
+        <p class="network-item">Forbes</p>
+        <p class="network-item">Financial Times</p>
+      </div>
+      <div class="network-column" data-delay="300">
+        <p class="network-category">INDIA PR</p>
+        <p class="network-item">Mumbai Mirror</p>
+        <p class="network-item">Mid-Day</p>
+        <p class="network-item">India Times</p>
+        <p class="network-item">Hindustan Times</p>
+        <p class="network-item">DNA</p>
+      </div>
+      <div class="network-column" data-delay="400">
+        <p class="network-category">UAE PR</p>
+        <p class="network-item">Gulf News</p>
+        <p class="network-item">Khaleej Times</p>
+        <p class="network-item">Al Jazeera</p>
+        <p class="network-item">The National</p>
+      </div>
+      <div class="network-column highlight" data-delay="500">
+        <p class="network-category">CELEBRITY STYLISTS</p>
+        <p class="network-item">Priyanka Kapadia</p>
+        <p class="network-item">Anaita Shroff</p>
+        <p class="network-item">Rahul Vijay</p>
+        <p class="network-item">Rhea Kapoor</p>
+        <p class="network-item">+ 15 more</p>
+      </div>
+    </div>
+    <div class="network-footer">
+      <h3>20 Years of Established Global Media & Entertainment Relationships</h3>
+      <p>Cultivated through real-time commercial activations</p>
+    </div>
+  </section>
+
+  <!-- Investment Section -->
+  <section class="investment">
+    <p class="section-label">Investment Opportunity</p>
+    <h2 class="section-title">£100K Investment — 6 Month Forecast</h2>
+    <div class="investment-content">
+      <div class="investment-ask">
+        <div class="investment-amount">
+          <p class="amount-value">£100K</p>
+          <p class="amount-label">SEED INVESTMENT</p>
+        </div>
+        <p class="investment-desc">Investment will accelerate India market entry, scale supply network, and build world-class e-commerce platform.</p>
+      </div>
+      <div class="forecast-grid">
+        <div class="forecast-card">
+          <p class="forecast-label">Total Revenue</p>
+          <p class="forecast-value">£216,000</p>
+        </div>
+        <div class="forecast-card">
+          <p class="forecast-label">Gross Profit Margin</p>
+          <p class="forecast-value green">44%</p>
+        </div>
+        <div class="forecast-card">
+          <p class="forecast-label">EBITDA</p>
+          <p class="forecast-value">-£2,000</p>
+        </div>
+        <div class="forecast-card">
+          <p class="forecast-label">Net Profit Margin</p>
+          <p class="forecast-value">-0.93%</p>
+        </div>
+        <div class="forecast-card">
+          <p class="forecast-label">Cost of Goods</p>
+          <p class="forecast-value">£108,000</p>
+        </div>
+        <div class="forecast-card">
+          <p class="forecast-label">Operating Expenses</p>
+          <p class="forecast-value">£96,500</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <h1 class="contact-logo">JOMO</h1>
+    <p class="contact-hindi">जोमो</p>
+    <p class="contact-tagline">Connecting Luxury with Culture</p>
+    <p class="contact-email">GET IN TOUCH</p>
+    <p class="contact-address">investment@jomodot.com</p>
+    <div class="contact-footer">
+      <span>HOUSE OF TIMELESS LUXURY</span>
+      <span>छोड़ने का आनंद</span>
+      <span>2026</span>
+    </div>
+  </section>
+
+  <script>
+    // Custom cursor
+    const cursor = document.querySelector('.cursor');
+    const cursorDot = document.querySelector('.cursor-dot');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX - 10 + 'px';
+      cursor.style.top = e.clientY - 10 + 'px';
+      cursorDot.style.left = e.clientX - 2 + 'px';
+      cursorDot.style.top = e.clientY - 2 + 'px';
+    });
+
+    // Progress bar
+    const progressBar = document.querySelector('.progress-bar');
+    
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      progressBar.style.width = scrollPercent + '%';
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.2
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.dataset.delay || 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.querySelectorAll('.team-card, .problem-card, .metric, .why-card, .diff-card, .traction-card, .network-column').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Vision quote animation
+    const visionQuote = document.querySelector('.vision-quote');
+    const visionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+    visionObserver.observe(visionQuote);
+
+    // Market bars animation
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.bar-fill');
+          bars.forEach(bar => {
+            const width = bar.dataset.width;
+            setTimeout(() => {
+              bar.style.width = width + '%';
+            }, 300);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    const marketComparison = document.querySelector('.market-comparison');
+    if (marketComparison) {
+      barObserver.observe(marketComparison);
+    }
+
+    // Smooth parallax effect for scroll
+    let ticking = false;
+    
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.pageYOffset;
+          
+          // Parallax for hero
+          const hero = document.querySelector('.hero-content');
+          if (hero) {
+            hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            hero.style.opacity = 1 - (scrolled * 0.002);
+          }
+          
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // Nav scroll indicator update
+    const navIndicator = document.querySelector('.nav-scroll-indicator');
+    const sections = document.querySelectorAll('section');
+    const sectionNames = ['Cover', 'Team', 'Vision', 'Problem', 'Market', 'Competition', 'Advantages', 'Traction', 'Network', 'Investment', 'Contact'];
+
+    window.addEventListener('scroll', () => {
+      let current = 0;
+      sections.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= window.innerHeight / 2) {
+          current = index;
+        }
+      });
+      navIndicator.textContent = sectionNames[current] || 'Scroll to Explore';
+    });
+
+    // Hover effects for cards
+    document.querySelectorAll('.team-card, .problem-card, .diff-card, .traction-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'scale(2)';
+      });
+      card.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>
